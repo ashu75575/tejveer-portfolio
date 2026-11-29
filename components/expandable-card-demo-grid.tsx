@@ -1,0 +1,343 @@
+/* eslint-disable @next/next/no-img-element */
+"use client";
+
+import React, { useEffect, useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { AnimatePresence, motion } from "motion/react";
+import { useOutsideClick } from "@/hooks/use-outside-click";
+
+export interface ExpandableCardItem {
+  description: string;
+  title: string;
+  src?: string;
+  ctaText: string;
+  ctaLink: string;
+  content: React.ReactNode | (() => React.ReactNode);
+}
+
+export default function ExpandableCardDemo({
+  cards = defaultCards,
+}: {
+  cards?: ExpandableCardItem[];
+} = {}) {
+  const [active, setActive] = useState<ExpandableCardItem | boolean | null>(
+    null
+  );
+  const [mounted, setMounted] = useState(false);
+  const id = useId();
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setActive(false);
+      }
+    }
+
+    if (active && typeof active === "object") {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "auto";
+    }
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = "auto";
+    };
+  }, [active]);
+
+  useOutsideClick(ref, () => setActive(null));
+
+  const modalBackdrop = (
+    <AnimatePresence>
+      {active && typeof active === "object" && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          className="fixed inset-0 bg-black/60 backdrop-blur-xs h-full w-full z-10"
+        />
+      )}
+    </AnimatePresence>
+  );
+
+  const modalDialog = (
+    <AnimatePresence>
+      {active && typeof active === "object" ? (
+        <div className="fixed inset-0 grid place-items-center z-[100] p-4">
+          <motion.button
+            key={`button-${active.title}-${id}`}
+            layout
+            initial={{
+              opacity: 0,
+            }}
+            animate={{
+              opacity: 1,
+            }}
+            exit={{
+              opacity: 0,
+              transition: {
+                duration: 0.05,
+              },
+            }}
+            className="flex absolute top-4 right-4 lg:hidden items-center justify-center bg-neutral-800 text-white rounded-full h-8 w-8 z-10"
+            onClick={() => setActive(null)}
+          >
+            <CloseIcon />
+          </motion.button>
+          <motion.div
+            layoutId={`card-${active.title}-${id}`}
+            ref={ref}
+            className="w-full max-w-[500px] h-full md:h-fit md:max-h-[90%] flex flex-col bg-neutral-900 border border-neutral-800 sm:rounded-3xl overflow-hidden shadow-2xl"
+          >
+            <motion.div layoutId={`image-${active.title}-${id}`}>
+              {active.src ? (
+                <img
+                  width={200}
+                  height={200}
+                  src={active.src}
+                  alt={active.title}
+                  className="w-full h-80 lg:h-80 sm:rounded-tr-lg sm:rounded-tl-lg object-cover object-top"
+                />
+              ) : (
+                <div className="w-full h-64 sm:h-72 sm:rounded-tr-lg sm:rounded-tl-lg bg-gradient-to-br from-neutral-900 via-neutral-800/90 to-neutral-950 border-b border-neutral-800 flex flex-col items-center justify-center p-6 text-center select-none">
+                  <div className="rounded-2xl bg-neutral-800/90 p-4 mb-3 border border-neutral-700/60 text-neutral-300 shadow-md">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="32"
+                      height="32"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                      <path d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" />
+                      <path d="M9 4v16" />
+                      <path d="M14 10l2 2l-2 2" />
+                    </svg>
+                  </div>
+                  <span className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-100">
+                    {active.title}
+                  </span>
+                  <span className="text-xs text-neutral-400 mt-1 max-w-sm line-clamp-2">
+                    {active.description}
+                  </span>
+                </div>
+              )}
+            </motion.div>
+
+            <div className="p-4 sm:p-5">
+              <div className="flex justify-between items-start gap-3">
+                <div>
+                  <motion.h3
+                    layoutId={`title-${active.title}-${id}`}
+                    className="font-bold text-neutral-100 text-lg"
+                  >
+                    {active.title}
+                  </motion.h3>
+                  <motion.p
+                    layoutId={`description-${active.description}-${id}`}
+                    className="text-neutral-400 text-sm mt-0.5"
+                  >
+                    {active.description}
+                  </motion.p>
+                </div>
+
+                <motion.a
+                  layout
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  href={active.ctaLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2 text-xs sm:text-sm rounded-full font-semibold bg-emerald-500 hover:bg-emerald-400 text-white transition shrink-0"
+                >
+                  {active.ctaText}
+                </motion.a>
+              </div>
+              <div className="pt-4 relative">
+                <motion.div
+                  layout
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="text-neutral-300 text-xs sm:text-sm max-h-72 overflow-y-auto pb-4 flex flex-col items-start gap-4 [mask:linear-gradient(to_bottom,white_85%,transparent)] [scrollbar-width:thin] [scrollbar-color:rgb(64_64_64)_transparent]"
+                >
+                  {typeof active.content === "function"
+                    ? active.content()
+                    : active.content}
+                </motion.div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      ) : null}
+    </AnimatePresence>
+  );
+
+  return (
+    <>
+      {mounted && typeof document !== "undefined" ? (
+        createPortal(
+          <>
+            {modalBackdrop}
+            {modalDialog}
+          </>,
+          document.body
+        )
+      ) : (
+        <>
+          {modalBackdrop}
+          {modalDialog}
+        </>
+      )}
+      <ul className="max-w-2xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 items-start gap-4">
+        {cards.map((card) => (
+          <motion.div
+            layoutId={`card-${card.title}-${id}`}
+            key={card.title}
+            onClick={() => setActive(card)}
+            className="p-3.5 sm:p-4 flex flex-col bg-neutral-950/40 border border-neutral-800/80 hover:border-neutral-700/80 hover:bg-neutral-900/50 rounded-2xl cursor-pointer transition-all"
+          >
+            <div className="flex gap-3.5 flex-col w-full">
+              <motion.div layoutId={`image-${card.title}-${id}`}>
+                {card.src ? (
+                  <img
+                    width={100}
+                    height={100}
+                    src={card.src}
+                    alt={card.title}
+                    className="h-52 w-full rounded-xl object-cover object-top"
+                  />
+                ) : (
+                  <div className="h-48 w-full rounded-xl bg-gradient-to-br from-neutral-900 via-neutral-850 to-neutral-950 border border-neutral-800 flex flex-col items-center justify-center p-5 text-center select-none shadow-inner">
+                    <div className="rounded-xl bg-neutral-800/80 p-3 mb-2.5 border border-neutral-700/50 text-neutral-400">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                        <path d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" />
+                        <path d="M9 4v16" />
+                        <path d="M14 10l2 2l-2 2" />
+                      </svg>
+                    </div>
+                    <span className="text-sm sm:text-base font-bold tracking-tight text-neutral-200 line-clamp-1">
+                      {card.title}
+                    </span>
+                    <span className="text-[11px] text-neutral-500 mt-1">
+                      Click to expand
+                    </span>
+                  </div>
+                )}
+              </motion.div>
+              <div className="flex justify-center items-start flex-col px-1">
+                <motion.h3
+                  layoutId={`title-${card.title}-${id}`}
+                  className="font-semibold text-neutral-100 text-left text-base"
+                >
+                  {card.title}
+                </motion.h3>
+                <motion.p
+                  layoutId={`description-${card.description}-${id}`}
+                  className="text-neutral-400 text-left text-xs sm:text-sm line-clamp-2 mt-0.5"
+                >
+                  {card.description}
+                </motion.p>
+              </div>
+            </div>
+          </motion.div>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+export { ExpandableCardDemo };
+
+export const CloseIcon = () => {
+  return (
+    <motion.svg
+      initial={{
+        opacity: 0,
+      }}
+      animate={{
+        opacity: 1,
+      }}
+      exit={{
+        opacity: 0,
+        transition: {
+          duration: 0.05,
+        },
+      }}
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-4 w-4 text-white"
+    >
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M18 6l-12 12" />
+      <path d="M6 6l12 12" />
+    </motion.svg>
+  );
+};
+
+export const cards: ExpandableCardItem[] = [
+  {
+    description: "Viral Video Hook Extraction & Distributed Rendering",
+    title: "ClipForge AI",
+    ctaText: "Source Code",
+    ctaLink: "https://github.com/ashu75575/ai-video-generator-and-post-scheduler",
+    content: () => (
+      <p>
+        ClipForge AI turns long videos into viral, captioned short clips and auto-publishes them across platforms.
+      </p>
+    ),
+  },
+  {
+    description: "Spreadsheet to 2D/3D Data Visualizations & AI Insights",
+    title: "Excel Analytics Platform",
+    ctaText: "Source Code",
+    ctaLink: "https://github.com/ashu75575/excel-analytic-platform",
+    content: () => (
+      <p>
+        Turns complex, messy spreadsheets into interactive 2D/3D visualizations and conversational insights.
+      </p>
+    ),
+  },
+  {
+    description: "Real-Time Legal Contract Risk Scanner & OCR Pipeline",
+    title: "ClauseGuard",
+    ctaText: "Source Code",
+    ctaLink: "https://github.com/ashu75575/ClauseGuard",
+    content: () => (
+      <p>
+        Scans legal contracts in real-time to surface hidden risks, penalties, and unfavorable clauses.
+      </p>
+    ),
+  },
+];
+
+const defaultCards = cards;
