@@ -11,6 +11,7 @@ export type Project = {
   technologies: string[];
   github?: string;
   live?: string;
+  image?: string;
 };
 
 export type Experience = {

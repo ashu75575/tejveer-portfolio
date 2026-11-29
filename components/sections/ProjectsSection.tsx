@@ -15,13 +15,13 @@ interface ProjectsSectionProps {
 export function ProjectsSection({
   projects = PROJECTS,
 }: ProjectsSectionProps) {
-  // Map portfolio projects to expandable cards with placeholder div for images
+  // Map portfolio projects to expandable cards with optional image
   const projectCards: ExpandableCardItem[] = projects.map((p) => {
     return {
       title: p.name,
       description: p.tagline,
-      // No external default image link: uses placeholder div with project name
-      ctaText: p.github ? "Source Code" : "Visit",
+      src: p.image,
+      ctaText: p.github ? "GitHub" : "Visit",
       ctaLink: p.github || "#",
       content: () => (
         <div className="flex flex-col gap-4 text-left w-full">

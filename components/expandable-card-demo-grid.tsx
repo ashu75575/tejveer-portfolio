@@ -98,11 +98,11 @@ export default function ExpandableCardDemo({
             <motion.div layoutId={`image-${active.title}-${id}`}>
               {active.src ? (
                 <img
-                  width={200}
-                  height={200}
+                  width={600}
+                  height={350}
                   src={active.src}
                   alt={active.title}
-                  className="w-full h-80 lg:h-80 sm:rounded-tr-lg sm:rounded-tl-lg object-cover object-top"
+                  className="w-full h-64 sm:h-72 sm:rounded-tr-lg sm:rounded-tl-lg object-cover object-center"
                 />
               ) : (
                 <div className="w-full h-64 sm:h-72 sm:rounded-tr-lg sm:rounded-tl-lg bg-gradient-to-br from-neutral-100 via-neutral-50 to-neutral-200/80 border-b border-neutral-200 dark:from-neutral-900 dark:via-neutral-800/90 dark:to-neutral-950 dark:border-neutral-800 flex flex-col items-center justify-center p-6 text-center select-none">
@@ -159,9 +159,24 @@ export default function ExpandableCardDemo({
                   href={active.ctaLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4 py-2 text-xs sm:text-sm rounded-full font-semibold bg-emerald-600 hover:bg-emerald-500 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white transition shrink-0"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm rounded-full font-semibold bg-emerald-600 hover:bg-emerald-500 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white transition shrink-0"
                 >
-                  {active.ctaText}
+                  {active.ctaText.toLowerCase().includes("github") && (
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                    </svg>
+                  )}
+                  <span>{active.ctaText}</span>
                 </motion.a>
               </div>
               <div className="pt-4 relative">
@@ -212,11 +227,11 @@ export default function ExpandableCardDemo({
               <motion.div layoutId={`image-${card.title}-${id}`}>
                 {card.src ? (
                   <img
-                    width={100}
-                    height={100}
+                    width={400}
+                    height={250}
                     src={card.src}
                     alt={card.title}
-                    className="h-52 w-full rounded-xl object-cover object-top"
+                    className="h-48 sm:h-52 w-full rounded-xl object-cover object-center shadow-xs"
                   />
                 ) : (
                   <div className="h-48 w-full rounded-xl bg-gradient-to-br from-neutral-100 via-neutral-50 to-neutral-200/70 border border-neutral-200/80 flex flex-col items-center justify-center p-5 text-center select-none shadow-inner dark:from-neutral-900 dark:via-neutral-850 dark:to-neutral-950 dark:border-neutral-800">
@@ -308,7 +323,8 @@ export const cards: ExpandableCardItem[] = [
   {
     description: "Viral Video Hook Extraction & Distributed Rendering",
     title: "ClipForge AI",
-    ctaText: "Source Code",
+    src: "/clipforge-poster.png",
+    ctaText: "GitHub",
     ctaLink: "https://github.com/ashu75575/ai-video-generator-and-post-scheduler",
     content: () => (
       <p>
@@ -319,7 +335,8 @@ export const cards: ExpandableCardItem[] = [
   {
     description: "Spreadsheet to 2D/3D Data Visualizations & AI Insights",
     title: "Excel Analytics Platform",
-    ctaText: "Source Code",
+    src: "/excel-analytics-poster.jpg",
+    ctaText: "GitHub",
     ctaLink: "https://github.com/ashu75575/excel-analytic-platform",
     content: () => (
       <p>
@@ -330,7 +347,8 @@ export const cards: ExpandableCardItem[] = [
   {
     description: "Real-Time Legal Contract Risk Scanner & OCR Pipeline",
     title: "ClauseGuard",
-    ctaText: "Source Code",
+    src: "/clauseguard-poster.jpg",
+    ctaText: "GitHub",
     ctaLink: "https://github.com/ashu75575/ClauseGuard",
     content: () => (
       <p>

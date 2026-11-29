@@ -21,6 +21,7 @@ export const PROJECTS: Project[] = [
     name: "ClipForge AI",
     tagline:
       "Turns long videos into viral, captioned short clips and auto-publishes them across platforms.",
+    image: "/clipforge-poster.png",
     github: "https://github.com/ashu75575/ai-video-generator-and-post-scheduler",
     technologies: [
       "Next.js",
@@ -56,6 +57,7 @@ export const PROJECTS: Project[] = [
     name: "Excel Analytics Platform",
     tagline:
       "Turns complex, messy spreadsheets into interactive 2D/3D visualizations and conversational insights.",
+    image: "/excel-analytics-poster.jpg",
     github: "https://github.com/ashu75575/excel-analytic-platform",
     technologies: [
       "React.js",
@@ -89,6 +91,7 @@ export const PROJECTS: Project[] = [
     name: "ClauseGuard",
     tagline:
       "Scans legal contracts in real-time to surface hidden risks, penalties, and unfavorable clauses.",
+    image: "/clauseguard-poster.jpg",
     github: "https://github.com/ashu75575/ClauseGuard",
     technologies: ["Next.js", "FastAPI", "Tesseract OCR", "Groq API", "Python"],
     highlights: [
