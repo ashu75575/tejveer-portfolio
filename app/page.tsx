@@ -1,5 +1,5 @@
 import SmoothScroll from "@/app/components/SmoothScroll";
-import PatternWaves from "@/app/components/PatternWaves";
+import ThemedPatternWaves from "@/app/components/ThemedPatternWaves";
 import { PortfolioDock, DEFAULT_DOCK_ITEMS } from "@/components/PortfolioDock";
 import {
   HeroSection,
@@ -50,7 +50,7 @@ export function Portfolio({
   education = EDUCATION,
 }: PortfolioProps) {
   return (
-    <div id="top" className="relative w-full text-neutral-100">
+    <div id="top" className="relative w-full text-neutral-900 dark:text-neutral-100">
       <main className="relative mx-auto flex max-w-3xl flex-col gap-6 px-4 pb-36 pt-16 sm:gap-8 sm:px-6 sm:pt-24">
         <HeroSection
           name={name}
@@ -84,18 +84,7 @@ export default function Home() {
         className="fixed inset-0 pointer-events-none -z-10 overflow-hidden"
         aria-hidden="true"
       >
-        <PatternWaves
-          preset="silk"
-          color="#a6aeb8"
-          backgroundColor="#141518"
-          fade="edges"
-          interactive
-          cursorSize={90}
-          cursorStrength={0.6}
-          pattern="square"
-          markSize={1.9}
-          depth={0.1}
-        />
+        <ThemedPatternWaves />
       </div>
 
       <SmoothScroll>
@@ -104,7 +93,7 @@ export default function Home() {
 
       {/* Bottom ambient blur gradient to prevent scrolling content from mixing behind the dock */}
       <div
-        className="pointer-events-none fixed inset-x-0 bottom-0 z-40 h-28 bg-gradient-to-t from-[#141518] via-[#141518]/85 to-transparent backdrop-blur-xs"
+        className="pointer-events-none fixed inset-x-0 bottom-0 z-40 h-28 bg-gradient-to-t from-[#f5f4f0] via-[#f5f4f0]/85 to-transparent dark:from-[#141518] dark:via-[#141518]/85 backdrop-blur-xs"
         aria-hidden="true"
       />
 

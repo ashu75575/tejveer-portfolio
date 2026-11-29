@@ -12,7 +12,7 @@ function Avatar({
   size: number;
 }) {
   const frameClass =
-    "relative flex shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-neutral-700/80 bg-neutral-900 shadow-xl transition-transform duration-300 hover:scale-105";
+    "relative flex shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-neutral-200 bg-neutral-100 shadow-xl transition-transform duration-300 hover:scale-105 dark:border-neutral-700/80 dark:bg-neutral-900";
 
   if (src) {
     return (
@@ -29,7 +29,7 @@ function Avatar({
 
   return (
     <div
-      className={`${frameClass} font-semibold text-neutral-300`}
+      className={`${frameClass} font-semibold text-neutral-700 dark:text-neutral-300`}
       style={{ width: size, height: size }}
       aria-hidden="true"
     >
@@ -54,19 +54,19 @@ export function HeroSection({
   avatarSrc = PERSONAL.avatarSrc,
 }: HeroSectionProps) {
   return (
-    <header className="relative overflow-hidden rounded-2xl border border-neutral-800/80 bg-neutral-900/50 p-6 backdrop-blur-md sm:rounded-3xl sm:p-8">
+    <header className="relative overflow-hidden rounded-2xl border border-neutral-200/90 bg-white/75 p-6 shadow-sm backdrop-blur-md sm:rounded-3xl sm:p-8 dark:border-neutral-800/80 dark:bg-neutral-900/50 dark:shadow-none">
       <div className="flex flex-col-reverse items-start justify-between gap-6 sm:flex-row sm:items-center">
         <div className="flex-1">
-          <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl text-neutral-100">
+          <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl text-neutral-900 dark:text-neutral-100">
             <WavingHand className="mr-2" /> Hey, I&apos;m {name.split(" ")[0]}
           </h1>
 
-          <p className="mt-2 text-base font-medium text-neutral-300 sm:text-lg">
+          <p className="mt-2 text-base font-medium text-neutral-700 sm:text-lg dark:text-neutral-300">
             {title}
           </p>
 
           {/* Location & Quick Credential */}
-          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-neutral-400 sm:text-sm">
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-neutral-500 sm:text-sm dark:text-neutral-400">
             <span className="inline-flex items-center gap-1.5">
               <svg
                 width="14"
@@ -103,14 +103,14 @@ export function HeroSection({
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <a
               href={`mailto:${email}`}
-              className="inline-flex items-center gap-2 rounded-xl bg-neutral-100 px-4 py-2 text-sm font-semibold text-neutral-900 shadow-sm transition hover:bg-neutral-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="inline-flex items-center gap-2 rounded-xl bg-neutral-900 px-4 py-2 text-sm font-semibold text-neutral-50 shadow-sm transition hover:bg-neutral-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-200 dark:focus-visible:outline-white"
             >
               <Icon name="mail" />
               <span>Say Hello</span>
             </a>
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 rounded-xl border border-neutral-700/80 bg-neutral-800/50 px-4 py-2 text-sm font-medium text-neutral-200 transition hover:bg-neutral-800 hover:text-white"
+              className="inline-flex items-center gap-2 rounded-xl border border-neutral-300 bg-white/80 px-4 py-2 text-sm font-medium text-neutral-800 transition hover:bg-neutral-100 hover:text-neutral-950 dark:border-neutral-700/80 dark:bg-neutral-800/50 dark:text-neutral-200 dark:hover:bg-neutral-800 dark:hover:text-white"
             >
               <span>See What I&apos;ve Built</span>
               <svg

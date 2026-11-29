@@ -1,7 +1,27 @@
 @import url('https://fonts.googleapis.com/css2?family=BBH+Bogle&family=Pixelify+Sans:wght@400..700&display=swap');
 @import "tailwindcss";
 
+@custom-variant dark {
+  &:where(:root:has(> head > meta[name="color-scheme"][content="dark"]) *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not(:has(> head > meta[name="color-scheme"][content="light"])) *) {
+      @slot;
+    }
+  }
+}
+
 :root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
   --ink: #141518;
   --navy: #1e2535;
   --olive: #485242;
@@ -15,6 +35,26 @@
   --hairline: rgba(242, 237, 230, 0.1);
   --font-bbh: 'BBH Bogle', sans-serif;
   --font-pixel: 'Pixelify Sans', sans-serif;
+
+  --bg-page: #f5f4f0;
+  --text-primary: #141518;
+  --selection-bg: #1e2535;
+  --selection-fg: #f5f4f0;
+
+  @media (prefers-color-scheme: dark) {
+    --bg-page: #141518;
+    --text-primary: #f2ede6;
+    --selection-bg: #c4ccd4;
+    --selection-fg: #141518;
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --bg-page: light-dark(#f5f4f0, #141518);
+    --text-primary: light-dark(#141518, #f2ede6);
+    --selection-bg: light-dark(#1e2535, #c4ccd4);
+    --selection-fg: light-dark(#f5f4f0, #141518);
+    scrollbar-color: light-dark(#9ca3af, #404040) transparent;
+  }
 }
 
 @theme {
@@ -74,11 +114,12 @@ body {
 }
 
 body {
-  background-color: var(--ink);
-  color: var(--ivory);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
   font-family: var(--font-body), system-ui, sans-serif;
   min-height: 100vh;
   min-height: 100dvh;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 * {
@@ -87,13 +128,13 @@ body {
 }
 
 ::selection {
-  background-color: #c4ccd4;
-  color: #141518;
+  background-color: var(--selection-bg);
+  color: var(--selection-fg);
 }
 
 ::-moz-selection {
-  background-color: #c4ccd4;
-  color: #141518;
+  background-color: var(--selection-bg);
+  color: var(--selection-fg);
 }
 
 /* Hide default cursor on devices that support hover/fine pointer for SmoothCursor */

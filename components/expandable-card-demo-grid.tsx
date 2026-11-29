@@ -85,7 +85,7 @@ export default function ExpandableCardDemo({
                 duration: 0.05,
               },
             }}
-            className="flex absolute top-4 right-4 lg:hidden items-center justify-center bg-neutral-800 text-white rounded-full h-8 w-8 z-10"
+            className="flex absolute top-4 right-4 lg:hidden items-center justify-center bg-white text-neutral-800 border border-neutral-200 shadow-sm dark:bg-neutral-800 dark:text-white dark:border-neutral-700 rounded-full h-8 w-8 z-10"
             onClick={() => setActive(null)}
           >
             <CloseIcon />
@@ -93,7 +93,7 @@ export default function ExpandableCardDemo({
           <motion.div
             layoutId={`card-${active.title}-${id}`}
             ref={ref}
-            className="w-full max-w-[500px] h-full md:h-fit md:max-h-[90%] flex flex-col bg-neutral-900 border border-neutral-800 sm:rounded-3xl overflow-hidden shadow-2xl"
+            className="w-full max-w-[500px] h-full md:h-fit md:max-h-[90%] flex flex-col bg-white border border-neutral-200 dark:bg-neutral-900 dark:border-neutral-800 sm:rounded-3xl overflow-hidden shadow-2xl"
           >
             <motion.div layoutId={`image-${active.title}-${id}`}>
               {active.src ? (
@@ -105,8 +105,8 @@ export default function ExpandableCardDemo({
                   className="w-full h-80 lg:h-80 sm:rounded-tr-lg sm:rounded-tl-lg object-cover object-top"
                 />
               ) : (
-                <div className="w-full h-64 sm:h-72 sm:rounded-tr-lg sm:rounded-tl-lg bg-gradient-to-br from-neutral-900 via-neutral-800/90 to-neutral-950 border-b border-neutral-800 flex flex-col items-center justify-center p-6 text-center select-none">
-                  <div className="rounded-2xl bg-neutral-800/90 p-4 mb-3 border border-neutral-700/60 text-neutral-300 shadow-md">
+                <div className="w-full h-64 sm:h-72 sm:rounded-tr-lg sm:rounded-tl-lg bg-gradient-to-br from-neutral-100 via-neutral-50 to-neutral-200/80 border-b border-neutral-200 dark:from-neutral-900 dark:via-neutral-800/90 dark:to-neutral-950 dark:border-neutral-800 flex flex-col items-center justify-center p-6 text-center select-none">
+                  <div className="rounded-2xl bg-white/90 p-4 mb-3 border border-neutral-200/80 text-neutral-700 shadow-md dark:bg-neutral-800/90 dark:border-neutral-700/60 dark:text-neutral-300">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width="32"
@@ -124,10 +124,10 @@ export default function ExpandableCardDemo({
                       <path d="M14 10l2 2l-2 2" />
                     </svg>
                   </div>
-                  <span className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-100">
+                  <span className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
                     {active.title}
                   </span>
-                  <span className="text-xs text-neutral-400 mt-1 max-w-sm line-clamp-2">
+                  <span className="text-xs text-neutral-500 dark:text-neutral-400 mt-1 max-w-sm line-clamp-2">
                     {active.description}
                   </span>
                 </div>
@@ -139,13 +139,13 @@ export default function ExpandableCardDemo({
                 <div>
                   <motion.h3
                     layoutId={`title-${active.title}-${id}`}
-                    className="font-bold text-neutral-100 text-lg"
+                    className="font-bold text-neutral-900 dark:text-neutral-100 text-lg"
                   >
                     {active.title}
                   </motion.h3>
                   <motion.p
                     layoutId={`description-${active.description}-${id}`}
-                    className="text-neutral-400 text-sm mt-0.5"
+                    className="text-neutral-500 dark:text-neutral-400 text-sm mt-0.5"
                   >
                     {active.description}
                   </motion.p>
@@ -159,7 +159,7 @@ export default function ExpandableCardDemo({
                   href={active.ctaLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4 py-2 text-xs sm:text-sm rounded-full font-semibold bg-emerald-500 hover:bg-emerald-400 text-white transition shrink-0"
+                  className="px-4 py-2 text-xs sm:text-sm rounded-full font-semibold bg-emerald-600 hover:bg-emerald-500 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white transition shrink-0"
                 >
                   {active.ctaText}
                 </motion.a>
@@ -170,7 +170,7 @@ export default function ExpandableCardDemo({
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  className="text-neutral-300 text-xs sm:text-sm max-h-72 overflow-y-auto pb-4 flex flex-col items-start gap-4 [mask:linear-gradient(to_bottom,white_85%,transparent)] [scrollbar-width:thin] [scrollbar-color:rgb(64_64_64)_transparent]"
+                  className="text-neutral-700 dark:text-neutral-300 text-xs sm:text-sm max-h-72 overflow-y-auto pb-4 flex flex-col items-start gap-4 [mask:linear-gradient(to_bottom,white_85%,transparent)] [scrollbar-width:thin]"
                 >
                   {typeof active.content === "function"
                     ? active.content()
@@ -206,7 +206,7 @@ export default function ExpandableCardDemo({
             layoutId={`card-${card.title}-${id}`}
             key={card.title}
             onClick={() => setActive(card)}
-            className="p-3.5 sm:p-4 flex flex-col bg-neutral-950/40 border border-neutral-800/80 hover:border-neutral-700/80 hover:bg-neutral-900/50 rounded-2xl cursor-pointer transition-all"
+            className="p-3.5 sm:p-4 flex flex-col bg-neutral-50/80 border border-neutral-200/80 hover:border-neutral-300 hover:bg-white rounded-2xl cursor-pointer transition-all dark:bg-neutral-950/40 dark:border-neutral-800/80 dark:hover:border-neutral-700/80 dark:hover:bg-neutral-900/50"
           >
             <div className="flex gap-3.5 flex-col w-full">
               <motion.div layoutId={`image-${card.title}-${id}`}>
@@ -219,8 +219,8 @@ export default function ExpandableCardDemo({
                     className="h-52 w-full rounded-xl object-cover object-top"
                   />
                 ) : (
-                  <div className="h-48 w-full rounded-xl bg-gradient-to-br from-neutral-900 via-neutral-850 to-neutral-950 border border-neutral-800 flex flex-col items-center justify-center p-5 text-center select-none shadow-inner">
-                    <div className="rounded-xl bg-neutral-800/80 p-3 mb-2.5 border border-neutral-700/50 text-neutral-400">
+                  <div className="h-48 w-full rounded-xl bg-gradient-to-br from-neutral-100 via-neutral-50 to-neutral-200/70 border border-neutral-200/80 flex flex-col items-center justify-center p-5 text-center select-none shadow-inner dark:from-neutral-900 dark:via-neutral-850 dark:to-neutral-950 dark:border-neutral-800">
+                    <div className="rounded-xl bg-white/90 p-3 mb-2.5 border border-neutral-200/80 text-neutral-600 shadow-xs dark:bg-neutral-800/80 dark:border-neutral-700/50 dark:text-neutral-400 dark:shadow-none">
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         width="24"
@@ -238,7 +238,7 @@ export default function ExpandableCardDemo({
                         <path d="M14 10l2 2l-2 2" />
                       </svg>
                     </div>
-                    <span className="text-sm sm:text-base font-bold tracking-tight text-neutral-200 line-clamp-1">
+                    <span className="text-sm sm:text-base font-bold tracking-tight text-neutral-800 dark:text-neutral-200 line-clamp-1">
                       {card.title}
                     </span>
                     <span className="text-[11px] text-neutral-500 mt-1">
@@ -250,13 +250,13 @@ export default function ExpandableCardDemo({
               <div className="flex justify-center items-start flex-col px-1">
                 <motion.h3
                   layoutId={`title-${card.title}-${id}`}
-                  className="font-semibold text-neutral-100 text-left text-base"
+                  className="font-semibold text-neutral-900 dark:text-neutral-100 text-left text-base"
                 >
                   {card.title}
                 </motion.h3>
                 <motion.p
                   layoutId={`description-${card.description}-${id}`}
-                  className="text-neutral-400 text-left text-xs sm:text-sm line-clamp-2 mt-0.5"
+                  className="text-neutral-500 dark:text-neutral-400 text-left text-xs sm:text-sm line-clamp-2 mt-0.5"
                 >
                   {card.description}
                 </motion.p>
@@ -295,7 +295,7 @@ export const CloseIcon = () => {
       strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="h-4 w-4 text-white"
+      className="h-4 w-4 text-neutral-800 dark:text-white"
     >
       <path stroke="none" d="M0 0h24v24H0z" fill="none" />
       <path d="M18 6l-12 12" />
