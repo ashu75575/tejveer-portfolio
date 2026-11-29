@@ -1,0 +1,57 @@
+import type { Education } from "@/types/portfolio";
+import { EDUCATION } from "@/data/portfolio";
+import { sectionCardClass } from "./section-styles";
+
+interface EducationSectionProps {
+  education?: Education[];
+}
+
+export function EducationSection({
+  education = EDUCATION,
+}: EducationSectionProps) {
+  return (
+    <section id="education" className={sectionCardClass}>
+      <div className="flex items-center justify-between">
+        <h2 className="text-xl font-bold tracking-tight text-neutral-100 sm:text-2xl">
+          Education
+        </h2>
+        <span className="rounded-full border border-neutral-800 bg-neutral-900/60 px-3 py-1 text-xs text-neutral-400">
+          Academics
+        </span>
+      </div>
+
+      <div className="mt-6 flex flex-col gap-4">
+        {education.map((edu, idx) => (
+          <div
+            key={idx}
+            className="flex flex-col justify-between gap-2 rounded-xl border border-neutral-800/70 bg-neutral-950/40 p-4 sm:flex-row sm:items-center sm:p-5"
+          >
+            <div>
+              <h3 className="text-base font-semibold text-neutral-100">
+                {edu.qualification}
+              </h3>
+              <p className="text-xs text-neutral-400 sm:text-sm">
+                {edu.institution || edu.board}{" "}
+                {edu.duration
+                  ? `• ${edu.duration}`
+                  : edu.year
+                  ? `• ${edu.year}`
+                  : ""}
+              </p>
+            </div>
+            <div className="flex items-baseline gap-2 sm:flex-col sm:items-end sm:gap-0.5">
+              <span className="text-sm font-bold text-neutral-100 sm:text-base">
+                {edu.score}
+              </span>
+              {edu.scoreLabel && (
+                <span className="text-[11px] text-neutral-400">
+                  {edu.scoreLabel}
+                </span>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
