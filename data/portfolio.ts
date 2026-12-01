@@ -3,6 +3,7 @@ import type {
   Experience,
   Leadership,
   Education,
+  DockLink,
 } from "@/types/portfolio";
 
 export const PERSONAL = {
@@ -189,4 +190,11 @@ export const EDUCATION: Education[] = [
     score: "82.4%",
     scoreLabel: "Secondary School",
   },
+];
+
+export const DOCK: DockLink[] = [
+  { label: "Home", href: "#top", icon: "home" },
+  { label: "GitHub", href: PERSONAL.github, icon: "github", external: true },
+  { label: "LinkedIn", href: PERSONAL.linkedin, icon: "linkedin", external: true },
+  { label: "Email", href: `mailto:${PERSONAL.email}`, icon: "mail" },
 ];
