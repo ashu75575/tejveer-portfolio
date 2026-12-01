@@ -29,6 +29,9 @@ const siteUrl =
       : "http://localhost:3000");
 
 export const metadata: Metadata = {
+  verification: {
+    google: "HnamGoAxVIGluSpVIwQketPdTCTluajLCOayezA0qmQ",
+  },
   metadataBase: new URL(siteUrl),
   title: {
     default: "Tejveer Singh — Full-Stack Developer & Generative AI Engineer",
