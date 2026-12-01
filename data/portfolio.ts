@@ -21,7 +21,7 @@ export const PROJECTS: Project[] = [
     name: "ClipForge AI",
     tagline:
       "Turns long videos into viral, captioned short clips and auto-publishes them across platforms.",
-    image: "/clipforge-poster.png",
+    image: "/clipforge-poster.jpg",
     github: "https://github.com/ashu75575/ai-video-generator-and-post-scheduler",
     technologies: [
       "Next.js",
