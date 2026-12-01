@@ -32,7 +32,7 @@ function syncMetaTag(value: ColorScheme | null) {
   }
 }
 
-function getSnapshot(): ColorScheme {
+export function getSnapshot(): ColorScheme {
   return getStoredScheme() ?? getSystemScheme();
 }
 
@@ -65,6 +65,27 @@ function subscribe(onStoreChange: () => void) {
   };
 }
 
+export function toggleColorScheme() {
+  const system = getSystemScheme();
+  const current = getStoredScheme() ?? system;
+  const target: ColorScheme = current === "dark" ? "light" : "dark";
+
+  const nextStored: ColorScheme | null = target !== system ? target : null;
+
+  try {
+    if (nextStored) {
+      window.localStorage.setItem(STORAGE_KEY, nextStored);
+    } else {
+      window.localStorage.removeItem(STORAGE_KEY);
+    }
+  } catch {
+    // Ignore storage access errors (e.g., private browsing / blocked storage)
+  }
+
+  syncMetaTag(nextStored);
+  window.dispatchEvent(new Event(CHANGE_EVENT));
+}
+
 export function useColorScheme() {
   const scheme = useSyncExternalStore(
     subscribe,
@@ -73,24 +94,7 @@ export function useColorScheme() {
   );
 
   const toggle = useCallback(() => {
-    const system = getSystemScheme();
-    const current = getStoredScheme() ?? system;
-    const target: ColorScheme = current === "dark" ? "light" : "dark";
-
-    const nextStored: ColorScheme | null = target !== system ? target : null;
-
-    try {
-      if (nextStored) {
-        window.localStorage.setItem(STORAGE_KEY, nextStored);
-      } else {
-        window.localStorage.removeItem(STORAGE_KEY);
-      }
-    } catch {
-      // Ignore storage access errors (e.g., private browsing / blocked storage)
-    }
-
-    syncMetaTag(nextStored);
-    window.dispatchEvent(new Event(CHANGE_EVENT));
+    toggleColorScheme();
   }, []);
 
   return { scheme, toggle };
