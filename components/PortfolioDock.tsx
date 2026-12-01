@@ -63,12 +63,11 @@ export function PortfolioDock({
 }: {
   items?: FloatingDockItem[];
 }) {
-  const { scheme, toggle } = useColorScheme();
+  const { toggle } = useColorScheme();
 
   const themeToggleItem: FloatingDockItem = {
-    title: scheme === "dark" ? "Light Mode" : "Dark Mode",
-    ariaLabel:
-      scheme === "dark" ? "Switch to light mode" : "Switch to dark mode",
+    title: "Toggle Theme",
+    ariaLabel: "Toggle color theme",
     onClick: toggle,
     icon: (
       <>
