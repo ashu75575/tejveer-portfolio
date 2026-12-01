@@ -41,5 +41,5 @@ yarn-error.log*
 next-env.d.ts
 
 # external cloned repos
-/claude-skills
+/.agents
 
