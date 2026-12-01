@@ -1,6 +1,6 @@
 import SmoothScroll from "@/app/components/SmoothScroll";
 import ThemedPatternWaves from "@/app/components/ThemedPatternWaves";
-import { PortfolioDock, DEFAULT_DOCK_ITEMS } from "@/components/PortfolioDock";
+import { PortfolioDock } from "@/components/PortfolioDock";
 import {
   HeroSection,
   AboutSection,
@@ -21,21 +21,7 @@ import {
 } from "@/data/portfolio";
 import type { PortfolioProps } from "@/types/portfolio";
 
-export type {
-  ProjectBullet,
-  Project,
-  Experience,
-  Leadership,
-  Education,
-  SkillCategory,
-  DockIcon,
-  DockLink,
-  PortfolioProps,
-} from "@/types/portfolio";
-
-export { DEFAULT_DOCK_ITEMS };
-
-export function Portfolio({
+function Portfolio({
   name = PERSONAL.name,
   title = PERSONAL.title,
   location = PERSONAL.location,
@@ -78,7 +64,7 @@ export function Portfolio({
 
 export default function Home() {
   return (
-    <main className="relative mx-auto min-h-screen">
+    <div className="relative mx-auto min-h-screen">
       {/* Interactive Background Waves */}
       <div
         className="fixed inset-0 pointer-events-none -z-10 overflow-hidden"
@@ -99,6 +85,6 @@ export default function Home() {
 
       {/* Floating dock fixed permanently to the viewport */}
       <PortfolioDock />
-    </main>
+    </div>
   );
 }
