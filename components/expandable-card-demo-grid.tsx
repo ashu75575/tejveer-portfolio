@@ -4,9 +4,32 @@
 import React, { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
+import { Icon } from "@/components/Icons";
 import { useOutsideClick } from "@/hooks/use-outside-click";
 
 const emptySubscribe = () => () => {};
+
+function CardPlaceholderIcon({ size }: { size: number }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" />
+      <path d="M9 4v16" />
+      <path d="M14 10l2 2l-2 2" />
+    </svg>
+  );
+}
 
 export interface ExpandableCardItem {
   description: string;
@@ -18,13 +41,11 @@ export interface ExpandableCardItem {
 }
 
 export default function ExpandableCardDemo({
-  cards = defaultCards,
+  cards,
 }: {
-  cards?: ExpandableCardItem[];
-} = {}) {
-  const [active, setActive] = useState<ExpandableCardItem | boolean | null>(
-    null
-  );
+  cards: ExpandableCardItem[];
+}) {
+  const [active, setActive] = useState<ExpandableCardItem | null>(null);
   const mounted = useSyncExternalStore(
     emptySubscribe,
     () => true,
@@ -36,11 +57,11 @@ export default function ExpandableCardDemo({
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
-        setActive(false);
+        setActive(null);
       }
     }
 
-    if (active && typeof active === "object") {
+    if (active) {
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "auto";
@@ -57,7 +78,7 @@ export default function ExpandableCardDemo({
 
   const modalBackdrop = (
     <AnimatePresence>
-      {active && typeof active === "object" && (
+      {active && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -70,7 +91,7 @@ export default function ExpandableCardDemo({
 
   const modalDialog = (
     <AnimatePresence>
-      {active && typeof active === "object" ? (
+      {active ? (
         <div className="fixed inset-0 grid place-items-center z-[100] p-4">
           <motion.button
             key={`button-${active.title}-${id}`}
@@ -109,22 +130,7 @@ export default function ExpandableCardDemo({
               ) : (
                 <div className="w-full h-64 sm:h-72 sm:rounded-tr-lg sm:rounded-tl-lg bg-gradient-to-br from-neutral-100 via-neutral-50 to-neutral-200/80 border-b border-neutral-200 dark:from-neutral-900 dark:via-neutral-800/90 dark:to-neutral-950 dark:border-neutral-800 flex flex-col items-center justify-center p-6 text-center select-none">
                   <div className="rounded-2xl bg-white/90 p-4 mb-3 border border-neutral-200/80 text-neutral-700 shadow-md dark:bg-neutral-800/90 dark:border-neutral-700/60 dark:text-neutral-300">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="32"
-                      height="32"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                      <path d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" />
-                      <path d="M9 4v16" />
-                      <path d="M14 10l2 2l-2 2" />
-                    </svg>
+                    <CardPlaceholderIcon size={32} />
                   </div>
                   <span className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
                     {active.title}
@@ -164,19 +170,7 @@ export default function ExpandableCardDemo({
                   className="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm rounded-full font-semibold bg-emerald-600 hover:bg-emerald-500 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white transition shrink-0"
                 >
                   {active.ctaText.toLowerCase().includes("github") && (
-                    <svg
-                      width="15"
-                      height="15"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
-                    </svg>
+                    <Icon name="github" />
                   )}
                   <span>{active.ctaText}</span>
                 </motion.a>
@@ -238,22 +232,7 @@ export default function ExpandableCardDemo({
                 ) : (
                   <div className="h-48 w-full rounded-xl bg-gradient-to-br from-neutral-100 via-neutral-50 to-neutral-200/70 border border-neutral-200/80 flex flex-col items-center justify-center p-5 text-center select-none shadow-inner dark:from-neutral-900 dark:via-neutral-850 dark:to-neutral-950 dark:border-neutral-800">
                     <div className="rounded-xl bg-white/90 p-3 mb-2.5 border border-neutral-200/80 text-neutral-600 shadow-xs dark:bg-neutral-800/80 dark:border-neutral-700/50 dark:text-neutral-400 dark:shadow-none">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="24"
-                        height="24"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                        <path d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" />
-                        <path d="M9 4v16" />
-                        <path d="M14 10l2 2l-2 2" />
-                      </svg>
+                      <CardPlaceholderIcon size={24} />
                     </div>
                     <span className="text-sm sm:text-base font-bold tracking-tight text-neutral-800 dark:text-neutral-200 line-clamp-1">
                       {card.title}
@@ -320,44 +299,3 @@ export const CloseIcon = () => {
     </motion.svg>
   );
 };
-
-export const cards: ExpandableCardItem[] = [
-  {
-    description: "Viral Video Hook Extraction & Distributed Rendering",
-    title: "ClipForge AI",
-    src: "/clipforge-poster.png",
-    ctaText: "GitHub",
-    ctaLink: "https://github.com/ashu75575/ai-video-generator-and-post-scheduler",
-    content: () => (
-      <p>
-        ClipForge AI turns long videos into viral, captioned short clips and auto-publishes them across platforms.
-      </p>
-    ),
-  },
-  {
-    description: "Spreadsheet to 2D/3D Data Visualizations & AI Insights",
-    title: "Excel Analytics Platform",
-    src: "/excel-analytics-poster.jpg",
-    ctaText: "GitHub",
-    ctaLink: "https://github.com/ashu75575/excel-analytic-platform",
-    content: () => (
-      <p>
-        Turns complex, messy spreadsheets into interactive 2D/3D visualizations and conversational insights.
-      </p>
-    ),
-  },
-  {
-    description: "Real-Time Legal Contract Risk Scanner & OCR Pipeline",
-    title: "ClauseGuard",
-    src: "/clauseguard-poster.jpg",
-    ctaText: "GitHub",
-    ctaLink: "https://github.com/ashu75575/ClauseGuard",
-    content: () => (
-      <p>
-        Scans legal contracts in real-time to surface hidden risks, penalties, and unfavorable clauses.
-      </p>
-    ),
-  },
-];
-
-const defaultCards = cards;
