@@ -49,13 +49,6 @@ export type SkillCategory = {
 
 export type DockIcon = "home" | "github" | "linkedin" | "mail" | "sun";
 
-export type DockLink = {
-  label: string;
-  href: string;
-  icon: DockIcon;
-  external?: boolean;
-};
-
 export type PortfolioProps = {
   name?: string;
   title?: string;
@@ -69,6 +62,4 @@ export type PortfolioProps = {
   skills?: string[] | SkillCategory[];
   leadership?: Leadership[];
   education?: Education[];
-  dock?: DockLink[];
-  onToggleTheme?: () => void;
 };
