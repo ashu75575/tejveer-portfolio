@@ -13,6 +13,7 @@ export const PERSONAL = {
   github: "https://github.com/ashu75575",
   linkedin: "https://www.linkedin.com/in/tejveer755",
   avatarSrc: "/tejveer2.jpg",
+  resumeUrl: "/Tejveer-Singh-Resume.pdf",
 };
 
 export const PROJECTS: Project[] = [

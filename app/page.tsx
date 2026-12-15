@@ -29,6 +29,7 @@ function Portfolio({
   github = PERSONAL.github,
   linkedin = PERSONAL.linkedin,
   avatarSrc = PERSONAL.avatarSrc,
+  resumeUrl = PERSONAL.resumeUrl,
   experiences = EXPERIENCES,
   projects = PROJECTS,
   skills = SKILLS,
@@ -44,6 +45,7 @@ function Portfolio({
           location={location}
           email={email}
           avatarSrc={avatarSrc}
+          resumeUrl={resumeUrl}
         />
         <AboutSection />
         <ProjectsSection projects={projects} />
@@ -56,6 +58,7 @@ function Portfolio({
           github={github}
           linkedin={linkedin}
           name={name}
+          resumeUrl={resumeUrl}
         />
       </main>
     </div>

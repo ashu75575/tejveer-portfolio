@@ -22,6 +22,7 @@ export interface FloatingDockItem {
   title: string;
   icon: React.ReactNode;
   href?: string;
+  download?: string;
   onClick?: () => void;
   ariaLabel?: string;
 }
@@ -90,6 +91,7 @@ const FloatingDockMobile = ({
                 ) : (
                   <a
                     href={item.href ?? "#"}
+                    download={item.download}
                     aria-label={item.ariaLabel ?? item.title}
                     className="flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200/80 bg-white/95 shadow-md backdrop-blur-md dark:border-neutral-800 dark:bg-neutral-900"
                   >
@@ -142,6 +144,7 @@ function IconContainer({
   title,
   icon,
   href,
+  download,
   onClick,
   ariaLabel,
 }: {
@@ -149,6 +152,7 @@ function IconContainer({
   title: string;
   icon: React.ReactNode;
   href?: string;
+  download?: string;
   onClick?: () => void;
   ariaLabel?: string;
 }) {
@@ -237,7 +241,7 @@ function IconContainer({
   }
 
   return (
-    <a href={href ?? "#"} aria-label={ariaLabel ?? title}>
+    <a href={href ?? "#"} download={download} aria-label={ariaLabel ?? title}>
       {content}
     </a>
   );

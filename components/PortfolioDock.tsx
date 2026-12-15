@@ -12,6 +12,7 @@ import {
   IconBrandGithub,
   IconBrandLinkedin,
   IconMail,
+  IconFileDownload,
   IconSun,
   IconMoon,
 } from "@tabler/icons-react";
@@ -55,6 +56,13 @@ export const DEFAULT_DOCK_ITEMS: FloatingDockItem[] = [
     title: "Email",
     icon: <IconMail className={iconClass} />,
     href: `mailto:${PERSONAL.email}`,
+  },
+  {
+    title: "Resume",
+    ariaLabel: "Download Resume",
+    icon: <IconFileDownload className={iconClass} />,
+    href: PERSONAL.resumeUrl,
+    download: "Tejveer-Singh-Resume.pdf",
   },
 ];
 

@@ -47,7 +47,7 @@ export type SkillCategory = {
   skills: string[];
 };
 
-export type DockIcon = "home" | "github" | "linkedin" | "mail" | "sun";
+export type DockIcon = "home" | "github" | "linkedin" | "mail" | "sun" | "download";
 
 export type PortfolioProps = {
   name?: string;
@@ -57,6 +57,7 @@ export type PortfolioProps = {
   github?: string;
   linkedin?: string;
   avatarSrc?: string;
+  resumeUrl?: string;
   experiences?: Experience[];
   projects?: Project[];
   skills?: string[] | SkillCategory[];
