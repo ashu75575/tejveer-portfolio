@@ -18,6 +18,41 @@ export const PERSONAL = {
 
 export const PROJECTS: Project[] = [
   {
+    name: "LeadPilot",
+    tagline:
+      "AI-powered CRM that centralizes lead capture, follow-ups, and analytics with a human-in-the-loop assistant.",
+    image: "/leadpilot-poster.jpg",
+    github: "https://github.com/ashu75575/glovomega-lms",
+    technologies: [
+      "Next.js 16",
+      "TypeScript",
+      "Express 5",
+      "MongoDB",
+      "Groq SDK",
+      "Zod",
+      "Tailwind CSS",
+      "Argon2id",
+      "SSE",
+    ],
+    highlights: [
+      {
+        label: "Streaming AI CRM Assistant",
+        detail:
+          "Built a Groq-powered (openai/gpt-oss-120b) SSE assistant with abortable generation, persisted multi-turn history, 11 Zod-validated read-only CRM tools, sanitized Markdown UI blocks, and multilingual (English/Hindi/Hinglish) WhatsApp and email drafting.",
+      },
+      {
+        label: "Approval-Gated AI Writes",
+        detail:
+          "Designed human-in-the-loop proposals (propose_create_followup, propose_update_lead_status) with 15-minute expiry, atomic single-use execution, lead-state revalidation, and immutable audit logging instead of allowing autonomous database mutations.",
+      },
+      {
+        label: "Transactional CRM & Security",
+        detail:
+          "Engineered on the native MongoDB v7 driver with multi-document ACID transactions, normalized mobile deduplication, append-only activity timelines, Argon2id auth, SHA-256 httpOnly sessions, and CSRF origin checks.",
+      },
+    ],
+  },
+  {
     name: "ClipForge AI",
     tagline:
       "Turns long videos into viral, captioned short clips and auto-publishes them across platforms.",
