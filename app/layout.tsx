@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Manrope } from "next/font/google";
 import "./globals.css";
 import { SmoothCursor } from "@/components/ui/smooth-cursor";
+import { SITE_URL } from "@/lib/site-url";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -20,13 +21,7 @@ const manrope = Manrope({
   display: "swap",
 });
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : process.env.VERCEL_URL
-      ? `https://${process.env.VERCEL_URL}`
-      : "http://localhost:3000");
+const siteUrl = SITE_URL;
 
 export const metadata: Metadata = {
   verification: {
@@ -42,6 +37,7 @@ export const metadata: Metadata = {
   keywords: [
     "Tejveer Singh",
     "Tejveer Singh Portfolio",
+    "Tejveer Singh Resume",
     "Full-Stack Developer",
     "Generative AI Engineer",
     "AI Engineer Delhi",
