@@ -4,6 +4,7 @@
 import React, { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
+import { ScrollSmoother } from "gsap/ScrollSmoother";
 import { useOutsideClick } from "@/hooks/use-outside-click";
 
 const emptySubscribe = () => () => {};
@@ -36,20 +37,28 @@ export default function ExpandableCardDemo({
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
-        setActive(false);
+        setActive(null);
       }
     }
 
-    if (active && typeof active === "object") {
+    const isOpen = Boolean(active && typeof active === "object");
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+
+    if (isOpen) {
+      document.documentElement.style.overflow = "hidden";
       document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "auto";
+      ScrollSmoother.get()?.paused(true);
     }
 
     window.addEventListener("keydown", onKeyDown);
     return () => {
       window.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = "auto";
+      if (isOpen) {
+        document.documentElement.style.overflow = prevHtmlOverflow;
+        document.body.style.overflow = prevBodyOverflow;
+        ScrollSmoother.get()?.paused(false);
+      }
     };
   }, [active]);
 
@@ -71,88 +80,30 @@ export default function ExpandableCardDemo({
   const modalDialog = (
     <AnimatePresence>
       {active && typeof active === "object" ? (
-        <div className="fixed inset-0 grid place-items-center z-[100] p-4">
-          <motion.button
-            key={`button-${active.title}-${id}`}
-            layout
-            initial={{
-              opacity: 0,
-            }}
-            animate={{
-              opacity: 1,
-            }}
-            exit={{
-              opacity: 0,
-              transition: {
-                duration: 0.05,
-              },
-            }}
-            className="flex absolute top-4 right-4 lg:hidden items-center justify-center bg-white text-neutral-800 border border-neutral-200 shadow-sm dark:bg-neutral-800 dark:text-white dark:border-neutral-700 rounded-full h-8 w-8 z-10"
-            onClick={() => setActive(null)}
-          >
-            <CloseIcon />
-          </motion.button>
+        <div className="fixed inset-0 grid place-items-center z-[100] p-3 sm:p-6 overscroll-contain">
           <motion.div
             layoutId={`card-${active.title}-${id}`}
             ref={ref}
-            className="w-full max-w-[500px] h-full md:h-fit md:max-h-[90%] flex flex-col bg-white border border-neutral-200 dark:bg-neutral-900 dark:border-neutral-800 sm:rounded-3xl overflow-hidden shadow-2xl"
+            className="w-full max-w-4xl lg:max-w-5xl max-h-[90dvh] flex flex-col bg-white border border-neutral-200 dark:bg-neutral-900 dark:border-neutral-800 rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl"
           >
-            <motion.div layoutId={`image-${active.title}-${id}`}>
-              {active.src ? (
-                <img
-                  width={600}
-                  height={350}
-                  src={active.src}
-                  alt={active.title}
-                  className="w-full h-64 sm:h-72 sm:rounded-tr-lg sm:rounded-tl-lg object-cover object-center"
-                />
-              ) : (
-                <div className="w-full h-64 sm:h-72 sm:rounded-tr-lg sm:rounded-tl-lg bg-gradient-to-br from-neutral-100 via-neutral-50 to-neutral-200/80 border-b border-neutral-200 dark:from-neutral-900 dark:via-neutral-800/90 dark:to-neutral-950 dark:border-neutral-800 flex flex-col items-center justify-center p-6 text-center select-none">
-                  <div className="rounded-2xl bg-white/90 p-4 mb-3 border border-neutral-200/80 text-neutral-700 shadow-md dark:bg-neutral-800/90 dark:border-neutral-700/60 dark:text-neutral-300">
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="32"
-                      height="32"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                      <path d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" />
-                      <path d="M9 4v16" />
-                      <path d="M14 10l2 2l-2 2" />
-                    </svg>
-                  </div>
-                  <span className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
-                    {active.title}
-                  </span>
-                  <span className="text-xs text-neutral-500 dark:text-neutral-400 mt-1 max-w-sm line-clamp-2">
-                    {active.description}
-                  </span>
-                </div>
-              )}
-            </motion.div>
+            {/* Top Header: Project Title, Tagline, CTA & Close */}
+            <div className="flex items-start justify-between gap-4 border-b border-neutral-200/80 dark:border-neutral-800 px-5 py-4 sm:px-7 sm:py-5 shrink-0">
+              <div className="min-w-0">
+                <motion.h3
+                  layoutId={`title-${active.title}-${id}`}
+                  className="font-bold text-neutral-900 dark:text-neutral-100 text-lg sm:text-2xl tracking-tight"
+                >
+                  {active.title}
+                </motion.h3>
+                <motion.p
+                  layoutId={`description-${active.description}-${id}`}
+                  className="text-neutral-500 dark:text-neutral-400 text-xs sm:text-sm mt-1"
+                >
+                  {active.description}
+                </motion.p>
+              </div>
 
-            <div className="p-4 sm:p-5">
-              <div className="flex justify-between items-start gap-3">
-                <div>
-                  <motion.h3
-                    layoutId={`title-${active.title}-${id}`}
-                    className="font-bold text-neutral-900 dark:text-neutral-100 text-lg"
-                  >
-                    {active.title}
-                  </motion.h3>
-                  <motion.p
-                    layoutId={`description-${active.description}-${id}`}
-                    className="text-neutral-500 dark:text-neutral-400 text-sm mt-0.5"
-                  >
-                    {active.description}
-                  </motion.p>
-                </div>
-
+              <div className="flex items-center gap-2 shrink-0">
                 <motion.a
                   layout
                   initial={{ opacity: 0 }}
@@ -161,7 +112,7 @@ export default function ExpandableCardDemo({
                   href={active.ctaLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm rounded-full font-semibold bg-emerald-600 hover:bg-emerald-500 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white transition shrink-0"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm rounded-full font-semibold bg-emerald-600 hover:bg-emerald-500 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white transition"
                 >
                   {active.ctaText.toLowerCase().includes("github") && (
                     <svg
@@ -180,20 +131,83 @@ export default function ExpandableCardDemo({
                   )}
                   <span>{active.ctaText}</span>
                 </motion.a>
-              </div>
-              <div className="pt-4 relative">
-                <motion.div
+
+                <motion.button
+                  key={`button-${active.title}-${id}`}
                   layout
+                  type="button"
+                  aria-label="Close modal"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  className="text-neutral-700 dark:text-neutral-300 text-xs sm:text-sm max-h-72 overflow-y-auto pb-4 flex flex-col items-start gap-4 [mask:linear-gradient(to_bottom,white_85%,transparent)] [scrollbar-width:thin]"
+                  exit={{
+                    opacity: 0,
+                    transition: { duration: 0.05 },
+                  }}
+                  className="flex items-center justify-center bg-neutral-100 hover:bg-neutral-200 text-neutral-800 border border-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 dark:text-white dark:border-neutral-700 rounded-full h-9 w-9 transition"
+                  onClick={() => setActive(null)}
                 >
-                  {typeof active.content === "function"
-                    ? active.content()
-                    : active.content}
-                </motion.div>
+                  <CloseIcon />
+                </motion.button>
               </div>
+            </div>
+
+            {/* Body: Picture on Left, Description & Tech Stack on Right */}
+            <div className="flex-1 min-h-0 overflow-y-auto md:overflow-hidden grid grid-cols-1 md:grid-cols-12 gap-5 p-5 sm:p-7 overscroll-contain">
+              {/* Left Column: Project Picture */}
+              <motion.div
+                layoutId={`image-${active.title}-${id}`}
+                className="md:col-span-5 flex items-start"
+              >
+                {active.src ? (
+                  <img
+                    width={600}
+                    height={380}
+                    src={active.src}
+                    alt={active.title}
+                    className="w-full h-52 sm:h-64 md:h-auto md:max-h-[380px] rounded-xl sm:rounded-2xl object-cover object-center border border-neutral-200/80 dark:border-neutral-800 shadow-sm"
+                  />
+                ) : (
+                  <div className="w-full h-52 sm:h-64 md:h-72 rounded-xl sm:rounded-2xl bg-gradient-to-br from-neutral-100 via-neutral-50 to-neutral-200/80 border border-neutral-200 dark:from-neutral-900 dark:via-neutral-800/90 dark:to-neutral-950 dark:border-neutral-800 flex flex-col items-center justify-center p-6 text-center select-none">
+                    <div className="rounded-2xl bg-white/90 p-4 mb-3 border border-neutral-200/80 text-neutral-700 shadow-md dark:bg-neutral-800/90 dark:border-neutral-700/60 dark:text-neutral-300">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="32"
+                        height="32"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                        <path d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" />
+                        <path d="M9 4v16" />
+                        <path d="M14 10l2 2l-2 2" />
+                      </svg>
+                    </div>
+                    <span className="text-xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
+                      {active.title}
+                    </span>
+                    <span className="text-xs text-neutral-500 dark:text-neutral-400 mt-1 max-w-sm line-clamp-2">
+                      {active.description}
+                    </span>
+                  </div>
+                )}
+              </motion.div>
+
+              {/* Right Column: Description / Highlights + Tech Stack */}
+              <motion.div
+                layout
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="md:col-span-7 md:max-h-[62vh] md:overflow-y-auto md:pr-2 text-neutral-700 dark:text-neutral-300 text-xs sm:text-sm flex flex-col items-start gap-4 [scrollbar-width:thin]"
+              >
+                {typeof active.content === "function"
+                  ? active.content()
+                  : active.content}
+              </motion.div>
             </div>
           </motion.div>
         </div>
