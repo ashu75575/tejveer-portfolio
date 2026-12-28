@@ -46,20 +46,23 @@ const RESUME_SKILLS = [
 
 const RESUME_PROJECTS = [
   {
-    name: "LeadPilot: Lead Management System",
-    stack: "Next.js, TypeScript, Express.js, MongoDB, Groq API",
+    name: "LeadPilot — Full-Stack AI-Powered Lead Management System",
+    stack:
+      "Next.js 16, React 19, TypeScript, Tailwind CSS v4, Node.js, Express 5, MongoDB (v7 driver), Groq SDK, Zod",
     bullets: [
-      "Built a CRM for coaching institutes with duplicate detection, follow-up tracking, audit history and conversion reports.",
-      "Added a streaming AI assistant with 11 read-only CRM tools; proposed updates need operator approval within 15 minutes.",
+      "Engineered a full-stack CRM across 39 REST endpoints and 6 Express 5 domain modules, enforcing data integrity with 11 multi-document MongoDB ACID transaction paths, 20 targeted indexes, normalized mobile deduplication, linked follow-up reschedule chains, and an immutable activity audit log backing Asia/Kolkata period analytics.",
+      "Built a guarded AI assistant and drafting workflow using Groq tool calling and SSE streaming with Abort/stop-generation support, 11 read-only CRM tools, and 2 approval-gated write proposals — enforcing zero direct LLM mutations, 15-minute expiry, atomic single-use claims (findOneAndUpdate), and stale lead-state revalidation (409 on drift).",
+      "Hardened end-to-end web security and reliability with Argon2id hashing, SHA-256-hashed opaque httpOnly sessions (TTL-indexed), CSRF origin validation, rate limiting, Zod validation, and XSS-safe Markdown/GFM rendering (rehype-sanitize) in Next.js 16/React 19; verified with 26 integration and security tests covering prompt-injection, forged-role, replay, and cross-operator checks.",
     ],
   },
   {
-    name: "ClipForge AI: AI Video Processing Platform",
+    name: "ClipForge AI — Video Generator & Post Scheduler",
     stack:
-      "Next.js, React, Remotion Lambda, Deepgram, Groq, AWS S3, Inngest, Redis",
+      "Next.js, TypeScript, Inngest, AWS S3/Lambda, PostgreSQL, Redis",
     bullets: [
-      "Built a pipeline that transcribes long videos, picks short segments and renders captioned vertical clips with Remotion Lambda.",
-      "Added social post scheduling, Inngest background jobs, Redis caching and upload rate limits.",
+      "Built an event-driven video pipeline using Inngest, S3, and Remotion Lambda with retries, failure cleanup, concurrency limits, and dynamic scaling for 9:16 renders.",
+      "Engineered a Deepgram + Groq AI clipping engine with token-budgeted transcript chunking to respect TPM limits, hardened by Arcjet WAF, rate limiting, and prompt-injection checks.",
+      "Shipped a full-stack Next.js/PostgreSQL studio with Remotion Player caption editing, Clerk auth, multi-platform OAuth scheduling, and Redis caching with in-memory fallback.",
     ],
   },
   {

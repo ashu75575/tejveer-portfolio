@@ -25,30 +25,32 @@ export const PROJECTS: Project[] = [
     github: "https://github.com/ashu75575/glovomega-lms",
     technologies: [
       "Next.js 16",
+      "React 19",
       "TypeScript",
+      "Tailwind CSS v4",
+      "Node.js",
       "Express 5",
       "MongoDB",
       "Groq SDK",
       "Zod",
-      "Tailwind CSS",
       "Argon2id",
       "SSE",
     ],
     highlights: [
       {
-        label: "Streaming AI CRM Assistant",
+        label: "Transactional CRM & Domain Architecture",
         detail:
-          "Built a Groq-powered (openai/gpt-oss-120b) SSE assistant with abortable generation, persisted multi-turn history, 11 Zod-validated read-only CRM tools, sanitized Markdown UI blocks, and multilingual (English/Hindi/Hinglish) WhatsApp and email drafting.",
+          "Engineered a full-stack CRM across 39 REST endpoints and 6 Express 5 domain modules on the native MongoDB v7 driver, enforcing data integrity with 11 multi-document ACID transaction paths, 20 targeted indexes, normalized mobile deduplication, linked follow-up reschedule chains, and an immutable activity audit log backing Asia/Kolkata period analytics.",
       },
       {
-        label: "Approval-Gated AI Writes",
+        label: "Guarded AI Assistant & Approval-Gated Writes",
         detail:
-          "Designed human-in-the-loop proposals (propose_create_followup, propose_update_lead_status) with 15-minute expiry, atomic single-use execution, lead-state revalidation, and immutable audit logging instead of allowing autonomous database mutations.",
+          "Built a Groq tool-calling and SSE streaming assistant with Abort/stop-generation support, 11 read-only CRM tools, and 2 approval-gated write proposals — enforcing zero direct LLM mutations, 15-minute expiry, atomic single-use claims (findOneAndUpdate), and stale lead-state revalidation (409 on drift).",
       },
       {
-        label: "Transactional CRM & Security",
+        label: "End-to-End Security & Verification",
         detail:
-          "Engineered on the native MongoDB v7 driver with multi-document ACID transactions, normalized mobile deduplication, append-only activity timelines, Argon2id auth, SHA-256 httpOnly sessions, and CSRF origin checks.",
+          "Hardened web security with Argon2id hashing, SHA-256-hashed opaque httpOnly sessions (TTL-indexed), CSRF origin validation, rate limiting, Zod validation, and XSS-safe Markdown/GFM rendering (rehype-sanitize) in Next.js 16/React 19; verified with 26 integration and security tests covering prompt-injection, forged-role, replay, and cross-operator checks.",
       },
     ],
   },
@@ -59,32 +61,35 @@ export const PROJECTS: Project[] = [
     image: "/clipforge-poster.jpg",
     github: "https://github.com/ashu75575/ai-video-generator-and-post-scheduler",
     technologies: [
-      "Next.js",
-      "Remotion Lambda",
-      "Groq (Llama 3.3 70B)",
-      "Deepgram",
-      "AWS S3",
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
       "Inngest",
-      "Redis",
-      "Clerk",
-      "Neon",
+      "AWS S3",
+      "Remotion Lambda",
+      "Deepgram",
+      "Groq",
+      "PostgreSQL",
       "Drizzle ORM",
+      "Redis",
+      "Arcjet",
+      "Clerk",
     ],
     highlights: [
       {
-        label: "Automated Clip Extraction",
+        label: "Async Pipeline & Distributed Rendering",
         detail:
-          "Transcribes raw video via Deepgram and flags viral hook moments using Groq's Llama 3.3 70B, cutting manual clip editing down to zero.",
+          "Built an event-driven video pipeline (Next.js 16, TypeScript, Inngest, AWS S3, Remotion Lambda) that streams uploads to private S3, orchestrates multi-step transcription, AI clipping, and 9:16 H.264 rendering with retries, failure cleanup, and bounded concurrency (limit 3), dynamically computing framesPerLambda to stay under Lambda's 200-function cap and re-signing S3 URLs to eliminate AWS SDK checksum timeouts in headless Chrome.",
       },
       {
-        label: "Distributed Cloud Rendering",
+        label: "Production AI Engineering & Security",
         detail:
-          "Renders 9:16 vertical clips at scale across distributed AWS Lambda functions, orchestrated by Inngest event queues with automatic retry logic.",
+          "Engineered a Deepgram + Groq (llama-3.3-70b-versatile) highlight-extraction engine with token-budgeted transcript chunking (7.5k tokens/chunk) and 25s Inngest sleep pacing to stay within 12k TPM limits, hardened with Arcjet Shield WAF, bot blocking, per-user rate limiting (3 uploads/24h), and live prompt-injection scanning on filenames and transcripts prior to LLM calls.",
       },
       {
-        label: "Multi-Platform Publishing",
+        label: "Full-Stack Architecture, Data Modeling & Resilient Caching",
         detail:
-          "Automated cross-posting to TikTok, YouTube Shorts, and Instagram Reels via the Zernio API, backed by Clerk auth and Neon/Drizzle.",
+          "Designed a full-stack React 19 / Next.js / PostgreSQL (Neon, Drizzle ORM) studio with interactive Remotion Player caption previews, Clerk auth, and Zernio OAuth scheduling across TikTok, Instagram Reels, and YouTube Shorts, backed by a Redis cache (ioredis) featuring automatic in-memory fallback, SCAN-based pattern eviction, and worker-driven cache invalidation.",
       },
     ],
   },
